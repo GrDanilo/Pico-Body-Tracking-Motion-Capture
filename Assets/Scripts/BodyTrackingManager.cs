@@ -72,6 +72,7 @@ namespace BodyTrackingDemo
             DancePadManager.gameObject.SetActive(false);
             Avatar.SetActive(false);
             gameCanvas.SetActive(false);
+            gameObject.AddComponent<PicoMocap.MocapRecorder>().Setup(Avatar, gameCanvas);
             
             CoreService.Initialize();
         }
@@ -110,7 +111,8 @@ namespace BodyTrackingDemo
             {
                 m_LeftFootStepOnAction = _bodyTrackerSampler.LeftTouchGroundAction;
                 m_RightFootStepOnAction = _bodyTrackerSampler.RightTouchGroundAction;
-                DancePadManager.DancePadHoleStepOnDetection(m_AvatarLeftFoot.position, m_AvatarRightFoot.position, m_LeftFootStepOnAction, m_RightFootStepOnAction, m_LeftFootStepOnLastAction, m_RightFootStepOnLastAction);
+                if (DancePadManager.isActiveAndEnabled)
+                    DancePadManager.DancePadHoleStepOnDetection(m_AvatarLeftFoot.position, m_AvatarRightFoot.position, m_LeftFootStepOnAction, m_RightFootStepOnAction, m_LeftFootStepOnLastAction, m_RightFootStepOnLastAction);
 
                 if (DancePadManager.IsDancePadGamePlaying) return;
 
@@ -339,7 +341,7 @@ namespace BodyTrackingDemo
             RecorderUI.SetActive(true);
 #endif
             
-            DancePadManager.gameObject.SetActive(true);
+            // The dance pads stay hidden in capture mode.
 
             m_CurrentBodyTrackingDemoState = BodyTrackingDemoState.PLAYING;
 

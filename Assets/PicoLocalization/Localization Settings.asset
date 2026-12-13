@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Localization Settings
   m_EditorClassIdentifier: 
   m_StartupSelectors:
+  - rid: 2
   - rid: 0
   - rid: 1
-  - rid: 2
   m_AvailableLocales:
     rid: 3
   m_AssetDatabase:

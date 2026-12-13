@@ -4,6 +4,8 @@ using UnityEngine;
 
 namespace BodyTrackingDemo
 {
+    // Let the manager capture the unposed skeleton before Awake applies tracking.
+    [DefaultExecutionOrder(10)]
     public class BodyTrackerSampler : MonoBehaviour
     {
 
@@ -27,6 +29,7 @@ namespace BodyTrackingDemo
         public Transform RightFootToeBone => BonesList[11];
 
         //public Text InfoText;
+        public int LastPoseFrame { get; private set; } = -1;
         private BodyTrackerResult m_BodyTrackerResult;
         private double mDisplayTime;
 
@@ -70,6 +73,10 @@ namespace BodyTrackingDemo
                 return;
             }
 
+            var hip = m_BodyTrackerResult.trackingdata[0].localpose;
+            if (!(hip.RotQx * hip.RotQx + hip.RotQy * hip.RotQy +
+                  hip.RotQz * hip.RotQz + hip.RotQw * hip.RotQw > .9)) return;
+            LastPoseFrame = Time.frameCount;
             m_hipJointPosition = GetPosition(m_BodyTrackerResult.trackingdata[0]);
             BonesList[0].localPosition = m_hipJointPosition;
             
